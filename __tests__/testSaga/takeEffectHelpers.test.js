@@ -1,7 +1,11 @@
 // @flow
-import { takeEvery, takeLatest } from 'redux-saga';
+import * as reduxSaga from 'redux-saga';
 import { call } from 'redux-saga/effects';
-import { testSaga } from '../../src';
+import createTestSaga from '../../src/createTestSaga';
+
+const { takeEvery, takeLatest } = reduxSaga;
+
+const testSaga = createTestSaga(reduxSaga);
 
 function identity(value) {
   return value;
